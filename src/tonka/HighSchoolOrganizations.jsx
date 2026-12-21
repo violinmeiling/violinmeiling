@@ -98,17 +98,17 @@ function HighSchoolOrganizations() {
   return (
     <section className="hs-organizations">
       <div className="section-content">
-        <h2>Organizations</h2>
+        <h2>organizations</h2>
 
         <div className="organizations-list">
           {organizations.map((org) => (
-            <div key={org.name} className="organization-card">
+            <article key={org.name} className="organization-card" data-archive-reveal>
               <div className="organization-header">
                 <h3>{org.name}</h3>
                 <span className="period">{org.period}</span>
               </div>
 
-              <p className="role">{org.role}</p>
+              {org.role && <p className="role">{org.role}</p>}
 
               {org.description.length > 0 && (
                 <ul className="highlights">
@@ -117,7 +117,7 @@ function HighSchoolOrganizations() {
                   ))}
                 </ul>
               )}
-            </div>
+            </article>
           ))}
         </div>
       </div>

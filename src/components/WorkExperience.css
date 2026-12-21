@@ -11,12 +11,6 @@
   text-align: left;
 }
 
-.experiences-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
 /* Card */
 .experience-card {
   padding: 1.25rem 1.5rem;

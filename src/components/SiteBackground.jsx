@@ -3,7 +3,7 @@ import "./SiteBackground.css";
 
 export default function SiteBackground() {
   return (
-    <div className="site-bg">
+    <div className="site-bg" aria-hidden="true">
       {/* stars */}
       <div className="star s1" />
       <div className="star s2" />

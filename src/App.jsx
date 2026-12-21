@@ -13,7 +13,6 @@ import ProjectCarpalTunnel from "./pages/ProjectCarpalTunnel";
 import ProjectChatbot from "./pages/ProjectChatbot";
 import Music from "./music/Music";
 import HighSchool from "./tonka/HighSchool";
-import Navbar from "./Navbar";
 import "./App.css";
 import Layout from "./components/Layout";
 
@@ -35,8 +34,6 @@ function App() {
     <HashRouter>
       <div className="app">
         <ScrollManager />
-        <Navbar />
-
         <Routes>
           <Route element={<Layout />}>
           <Route path="/" element={<Home />} />

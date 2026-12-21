@@ -1,18 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
-import './HighSchoolAwardsCourses.css';
-
-function HighSchoolAwardsCourses() {
-  const [activeTab, setActiveTab] = useState('awards');
-  const sectionRef = useRef(null);
-
-  const scrollToTop = () => {
-    sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
-  useEffect(() => {
-    scrollToTop();
-  }, [activeTab]);
-
+export function HighSchoolAwards() {
   const awards = [
     {
       title: 'National Merit Finalist',
@@ -56,104 +42,47 @@ function HighSchoolAwardsCourses() {
     }
   ];
 
-  const courses = [
-    {
-      title: 'Normandale Community College',
-      courses: [
-        'Differential Equations and Linear Algebra',
-        'Multivariable Calculus'
-      ]
-    },
-    {
-      courses: [
-        'AP Physics C: Electricity and Magnetism',
-        'AP Biology',
-        'AP Chemistry',
-        'AP Physics 1',
-        'AP Calculus BC',
-        'AP Statistics',
-        'AP Language and Composition',
-        'AP US History',
-        'AP World History',
-        'AP Human Geography',
-        'IB Music SL',
-        'AP Chinese Language and Culture',
-        'AP Macroeconomics',
-        'AP Psychology'
-      ]
-    }
-  ];
-
   return (
-    <section className="hs-tabs" ref={sectionRef}>
-      <div className="section-content">
-
-        <div className="tab-buttons">
-          <button
-            className={activeTab === 'awards' ? 'active' : ''}
-            onClick={() => setActiveTab('awards')}
-          >
-            Awards
-          </button>
-
-          <button
-            className={activeTab === 'courses' ? 'active' : ''}
-            onClick={() => setActiveTab('courses')}
-          >
-            Coursework
-          </button>
-        </div>
-
-        {activeTab === 'awards' && (
-          <div className="awards-grid">
-            {awards.map((award) => (
-              <div key={award.title} className="award-card">
-                <div className="piece-header">
-                  <h3>{award.title}</h3>
-                  <span className="composer">
-                    {award.organization} • {award.year}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {activeTab === 'courses' && (
-          <div className="repertoire-list">
-            {courses.flatMap(group =>
-              group.courses.map(course => (
-                <div key={course} className="piece-card">
-                  <div className="piece-header">
-                    <h3>{course}</h3>
-                    <span className="composer">{group.title}</span>
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
-        )}
-
-      </div>
-
-      <div className="bottom-tab-bar">
-        <button
-          className={activeTab === 'awards' ? 'active' : ''}
-          onClick={() => setActiveTab('awards')}
-        >
-          Awards
-        </button>
-
-        <button
-          className={activeTab === 'courses' ? 'active' : ''}
-          onClick={() => setActiveTab('courses')}
-        >
-          Coursework
-        </button>
-      </div>
-
-    </section>
+    <aside className="archive-sidebar" aria-labelledby="tonka-awards-title">
+      <h2 id="tonka-awards-title">awards</h2>
+      <ul className="archive-awards">
+        {awards.map((award) => (
+          <li key={award.title} data-archive-reveal>
+            <h3>{award.title}</h3>
+            <p>{award.organization} · {award.year}</p>
+          </li>
+        ))}
+      </ul>
+    </aside>
   );
 }
 
-export default HighSchoolAwardsCourses;
+export function HighSchoolCourses() {
+  const courses = [
+    'Differential Equations and Linear Algebra',
+    'Multivariable Calculus',
+    'AP Physics C: Electricity and Magnetism',
+    'AP Biology',
+    'AP Chemistry',
+    'AP Physics 1',
+    'AP Calculus BC',
+    'AP Statistics',
+    'AP Language and Composition',
+    'AP US History',
+    'AP World History',
+    'AP Human Geography',
+    'IB Music SL',
+    'AP Chinese Language and Culture',
+    'AP Macroeconomics',
+    'AP Psychology'
+  ];
+
+  return (
+    <section className="archive-section archive-coursework" aria-labelledby="coursework-title">
+      <h2 id="coursework-title">coursework</h2>
+      <ul className="archive-course-line" role="list" data-archive-reveal>
+        {courses.map((course) => <li key={course}>{course}</li>)}
+      </ul>
+    </section>
+  );
+}

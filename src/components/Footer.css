@@ -1,4 +1,5 @@
 .footer {
+  box-sizing: border-box;
   width: 100%;
   padding: 1.5rem 1rem;
   border-top: 1px solid rgba(0, 0, 0, 0.08);
@@ -27,14 +28,23 @@
   flex-wrap: wrap;
 }
 
-.footer-links a {
+.footer-top {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.footer-links :is(a, .footer-top) {
   font-size: 0.85rem;
   color: #222;
   text-decoration: none;
   transition: opacity 0.2s ease;
 }
 
-.footer-links a:hover {
+.footer-links :is(a, .footer-top):hover {
   opacity: 0.6;
 }
 

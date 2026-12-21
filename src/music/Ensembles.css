@@ -55,10 +55,7 @@
   margin-bottom: 0.25rem;
 }
 
-.ensemble {
-  font-size: 1.4rem;
-  font-weight: 500;
-  color: #000;
+.ensemble-header .ensemble-name {
   margin: 0;
 }
 
