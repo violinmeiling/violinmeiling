@@ -1,8 +1,9 @@
 import './ProjectPage.css';
+import ProjectLayout from '../components/ProjectLayout';
 
 function ProjectBlue() {
   return (
-    <div className="project-page">
+    <ProjectLayout>
       <div className="project-header">
         <h1>Penn Museum: Into the Blue</h1>
         <p className="project-meta">2025 | Penn Spark Spring 2025 Showcase</p>
@@ -36,7 +37,7 @@ function ProjectBlue() {
           </div>
         </section>
       </div>
-    </div>
+    </ProjectLayout>
   );
 }
 

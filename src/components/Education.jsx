@@ -1,7 +1,29 @@
 import './Education.css';
-import { useRef } from 'react';
+import { useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import PortfolioDialog from './PortfolioDialog';
+
+function Coursework({ children }) {
+  const [expanded, setExpanded] = useState(false);
+  const id = useId();
+
+  return (
+    <>
+      <button
+        type="button"
+        className="coursework-toggle"
+        aria-expanded={expanded}
+        aria-controls={id}
+        onClick={() => setExpanded(!expanded)}
+      >
+        the bachelor's degree in question
+      </button>
+      <div className="coursework-collapse" id={id} inert={!expanded}>
+        {children}
+      </div>
+    </>
+  );
+}
 
 function Education() {
   const dialogRef = useRef(null);
@@ -19,8 +41,7 @@ function Education() {
         served as president of Penn's premier tech and design club,
         and now help run our swing dancing troupe. In my spare time, I am working toward my bachelor's degree in Computer Science.
       </p>
-      <details>
-        <summary className="coursework-toggle">the bachelor's degree in question</summary>
+      <Coursework>
         <ul className="coursework-list">
           <li>Applied Machine Learning (CIS 5190)</li>
           <li>Artificial Intelligence (CIS 4210)</li>
@@ -53,7 +74,7 @@ function Education() {
           <li>Principles of Physics I: Mechanics and Wave Motion (PHYS 0150)</li>
           <li>Principles of Physics II: Electromagnetism and Radiation (PHYS 0151)</li>
         </ul>
-      </details>
+      </Coursework>
       <Link to="#activities" className="read-more-button" onClick={inDialog ? () => dialogRef.current.close() : undefined}>
         read more about the rest of my activities →
       </Link>
@@ -67,7 +88,7 @@ function Education() {
         <button type="button" className="portfolio-button" aria-haspopup="dialog" aria-label="See all education" onClick={() => dialogRef.current.showModal()}>see all →</button>
       </div>
       {pennCard()}
-      <PortfolioDialog dialogRef={dialogRef} title="Education" iconClose>
+      <PortfolioDialog dialogRef={dialogRef} title="Education" iconClose stickyClose>
         {pennCard(true)}
         <div className="education-card">
           <h3>Minnetonka High School</h3>

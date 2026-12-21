@@ -174,6 +174,7 @@ export default function ProjectGalaxy({ projects }) {
   const targets = useRef(positions);
   const frame = useRef(null);
   const lastFrame = useRef(null);
+  const motionRate = useRef(1);
   const coastUntil = useRef(0);
   const layout = useRef(null);
 
@@ -208,7 +209,8 @@ export default function ProjectGalaxy({ projects }) {
   }, []);
 
   function animate(now) {
-    const dt = lastFrame.current === null ? 1 / 60 : Math.min((now - lastFrame.current) / 1000, 1 / 30);
+    const elapsed = lastFrame.current === null ? 1 / 60 : Math.min((now - lastFrame.current) / 1000, 1 / 30);
+    const dt = elapsed * motionRate.current;
     const pull = drag.current;
     if (pull?.pending) {
       updateTargets(pull);
@@ -291,6 +293,7 @@ export default function ProjectGalaxy({ projects }) {
     const measurement = measureField(fieldRef.current);
     layout.current = measurement;
     suppressClick.current = false;
+    motionRate.current = event.pointerType === 'touch' ? 0.58 : 1;
     coastUntil.current = 0;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     drag.current = {

@@ -1,8 +1,12 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { scrollPageTo } from "./scrollMotion";
 import "./Footer.css";
 
 export default function Footer() {
   const [showBinary, setShowBinary] = useState(false);
+  const cancelScroll = useRef(null);
+
+  useEffect(() => () => cancelScroll.current?.(), []);
 
   const binaryLines = [
     "01001101",
@@ -32,10 +36,10 @@ export default function Footer() {
             <button
               type="button"
               className="footer-top"
-              onClick={() => window.scrollTo({
-                top: 0,
-                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-              })}
+              onClick={() => {
+                cancelScroll.current?.();
+                cancelScroll.current = scrollPageTo(0);
+              }}
             >
               top
             </button>

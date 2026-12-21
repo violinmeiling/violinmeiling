@@ -8,6 +8,7 @@ import PortfolioSections from './PortfolioSections';
 import PreviousSideQuests from './PreviousSideQuests';
 import SiteBackground from './SiteBackground';
 import { getScroll } from './scrollMemory';
+import { scrollPageTo } from './scrollMotion';
 import './Home.css';
 
 const sections = [
@@ -33,16 +34,22 @@ function Home() {
 
   useEffect(() => {
     if (homeScrollY !== undefined && !hash) return;
+    let cancelScroll;
     const frame = requestAnimationFrame(() => {
       if (hash) {
-        document.getElementById(hash.slice(1))?.scrollIntoView({
-          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-        });
+        const target = document.getElementById(hash.slice(1));
+        if (target) {
+          const margin = parseFloat(window.getComputedStyle(target).scrollMarginTop);
+          cancelScroll = scrollPageTo(window.scrollY + target.getBoundingClientRect().top - margin);
+        }
       } else {
         window.scrollTo(0, restoreScroll ? getScroll('/') : 0);
       }
     });
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(frame);
+      cancelScroll?.();
+    };
   }, [hash, homeScrollY, key, restoreScroll]);
 
   useEffect(() => {
@@ -51,7 +58,7 @@ function Home() {
       for (const entry of entries) {
         entry.target.classList.toggle('home-in-view', entry.isIntersecting);
       }
-    }, { rootMargin: '72px 0px' });
+    });
     home.querySelectorAll(
       '.hero-title, .home-panels > section, '
       + '.portfolio-section:not(.time-machine), .time-machine > :is(h2, p), .time-portal',
@@ -90,34 +97,21 @@ function Home() {
     let previousY = window.scrollY;
     let touching = false;
     let timer;
-    let snapFrame = null;
+    let cancelSnap = null;
 
     const cancel = () => {
       gestureStart = null;
       touching = false;
       window.clearTimeout(timer);
-      if (snapFrame !== null) cancelAnimationFrame(snapFrame);
-      snapFrame = null;
+      cancelSnap?.();
+      cancelSnap = null;
     };
 
     const glide = (offset) => {
-      const start = window.scrollY;
-      const distance = Math.max(0, Math.min(start + offset,
-        document.documentElement.scrollHeight - window.innerHeight)) - start;
-      if (Math.abs(distance) < 2) return;
-      const duration = Math.min(800, 600 + Math.abs(distance) * 0.4);
-      const began = performance.now();
-      const step = (now) => {
-        if (motion.matches || document.querySelector('dialog[open]')) {
-          cancel();
-          return;
-        }
-        const progress = Math.min(1, (now - began) / duration);
-        const eased = progress * progress * (3 - 2 * progress);
-        window.scrollTo({ top: start + distance * eased, behavior: 'instant' });
-        snapFrame = progress < 1 ? requestAnimationFrame(step) : null;
-      };
-      snapFrame = requestAnimationFrame(step);
+      cancelSnap = scrollPageTo(window.scrollY + offset, {
+        duration: Math.min(950, 720 + Math.abs(offset) * 0.4),
+        onFinish: () => { cancelSnap = null; },
+      });
     };
 
     const settle = () => {
@@ -160,7 +154,7 @@ function Home() {
 
     const wheel = (event) => {
       if (event.ctrlKey || !event.deltaY) return;
-      if (snapFrame !== null) cancel();
+      if (cancelSnap !== null) cancel();
       gestureStart ??= previousY;
       schedule();
     };
@@ -205,7 +199,7 @@ function Home() {
       <SiteBackground />
       <div className="home-intro section-content">
         <header className="hero-content">
-          <h1 className="hero-name">Meiling Mathur</h1>
+          <h1 className="hero-name">Meiling Mathur · 瑪美麟</h1>
           <p className="hero-title">developer and violinist, among other things</p>
         </header>
         <div className="home-overview">

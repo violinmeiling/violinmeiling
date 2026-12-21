@@ -43,11 +43,11 @@
 }
 
 @media (width > 700px) {
-  .home-overview:not(:has(.education > .education-card details[open])) {
+  .home-overview:not(:has(.education > .education-card .coursework-toggle[aria-expanded="true"])) {
     align-items: stretch;
   }
 
-  .home-overview:not(:has(.education > .education-card details[open])) > .home-panels {
+  .home-overview:not(:has(.education > .education-card .coursework-toggle[aria-expanded="true"])) > .home-panels {
     align-content: space-between;
   }
 }
@@ -203,10 +203,10 @@
 @media (prefers-reduced-motion: no-preference) {
   .home :is(.hero-title, .home-panels > section,
     .portfolio-section:not(.time-machine), .time-machine > :is(h2, p), .time-portal) {
-    opacity: 0.55;
+    opacity: var(--home-fade-start, 0.18);
 
     &.home-in-view {
-      animation: home-fade 250ms ease-out var(--home-fade-delay, 0ms) both;
+      animation: home-fade 380ms ease-out var(--home-fade-delay, 0ms) both;
     }
 
     &:has(:focus-visible):not(.home-in-view) {
@@ -215,14 +215,18 @@
   }
 }
 
-.hero-title { --home-fade-delay: 35ms; }
-.home-panels > .about { --home-fade-delay: 70ms; }
-.home-panels > .education { --home-fade-delay: 105ms; }
-.home-panels > .work-experience { --home-fade-delay: 140ms; }
+.hero-title,
+.home-panels > section { --home-fade-start: 0; }
+.hero-title { --home-fade-delay: 60ms; }
+.home-panels > .about { --home-fade-delay: 115ms; }
+.home-panels > .education { --home-fade-delay: 170ms; }
+.home-panels > .work-experience { --home-fade-delay: 225ms; }
+.home-panels > section:has(#home-awards) { --home-fade-delay: 280ms; }
+.home-panels > .home-languages { --home-fade-delay: 335ms; }
 .time-portal + .time-portal { --home-fade-delay: 70ms; }
 
 @keyframes home-fade {
-  from { opacity: 0.55; }
+  from { opacity: var(--home-fade-start, 0.18); }
   to { opacity: 1; }
 }
 
@@ -273,7 +277,7 @@
   .portfolio-dialog-compact,
   .portfolio-dialog-compact::backdrop {
     opacity: 0;
-    transition: opacity 210ms ease, display 210ms allow-discrete, overlay 210ms allow-discrete;
+    transition: opacity 210ms ease;
   }
 
   .portfolio-dialog-compact[open],
@@ -287,6 +291,15 @@
       opacity: 0;
     }
   }
+}
+
+.portfolio-dialog-closing,
+.portfolio-dialog-closing::backdrop {
+  animation: portfolio-dialog-fade-out 240ms ease-out forwards;
+}
+
+@keyframes portfolio-dialog-fade-out {
+  to { opacity: 0; }
 }
 
 .portfolio-dialog-body {
@@ -355,6 +368,22 @@
     flex-shrink: 0;
     white-space: nowrap;
   }
+}
+
+.portfolio-dialog-compact.portfolio-dialog-sticky-close .portfolio-dialog-header {
+  position: sticky;
+  top: 0.6rem;
+  right: auto;
+  height: 0;
+  justify-content: flex-end;
+  padding-inline-end: 0.6rem;
+  pointer-events: none;
+}
+
+.portfolio-dialog-sticky-close .portfolio-dialog-close {
+  border-radius: 4px;
+  background: white;
+  pointer-events: auto;
 }
 
 .portfolio-dialog .project-card-link:focus-visible {
@@ -540,12 +569,12 @@
 
 .deck-turn-forward .deck-outgoing,
 .deck-turn-backward .deck-current {
-  animation: deck-reinsert 180ms ease-in-out both;
+  animation: deck-reinsert 300ms ease-in-out both;
 }
 
 .deck-turn-forward .deck-current,
 .deck-turn-backward .deck-outgoing {
-  animation: deck-rise 180ms ease-in-out both;
+  animation: deck-rise 300ms ease-in-out both;
 }
 
 .deck-turn-backward > .deck-motion {
@@ -554,7 +583,7 @@
 
 @keyframes deck-reinsert {
   0% { transform: none; z-index: 2; }
-  48% { transform: translate3d(0, -19%, 0) scale(0.95); opacity: 0.8; z-index: 2; }
+  48% { transform: translate3d(0, -15%, 0) scale(0.95); opacity: 0.8; z-index: 2; }
   53% { z-index: -1; }
   100% { transform: translate3d(0.65rem, 0.45rem, 0) scale(0.98); opacity: 0.8; z-index: -1; }
 }

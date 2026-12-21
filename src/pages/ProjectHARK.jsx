@@ -1,8 +1,9 @@
 import './ProjectPage.css';
+import ProjectLayout from '../components/ProjectLayout';
 
 function ProjectHARK() {
   return (
-    <div className="project-page">
+    <ProjectLayout>
       <div className="project-header">
         <h1>HARK Website Design</h1>
         <p className="project-meta">2023-2024 | Product Designer, Develop for Good</p>
@@ -52,7 +53,7 @@ function ProjectHARK() {
           </div>
         </section>
       </div>
-    </div>
+    </ProjectLayout>
   );
 }
 

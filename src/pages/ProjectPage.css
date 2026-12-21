@@ -12,6 +12,14 @@
   transition: background 0.3s ease;
 }
 
+.project-exit {
+  animation: project-exit 240ms ease-out forwards;
+}
+
+@keyframes project-exit {
+  to { opacity: 0; }
+}
+
 /* Header */
 .project-header {
   margin-bottom: 2.5rem;
@@ -121,6 +129,10 @@
   text-align: center;
   margin-top: -0.5rem;
   margin-bottom: 1.5rem;
+}
+
+.project-page[data-hide-image-captions] .project-content p.caption {
+  display: none;
 }
 
 /* Images */

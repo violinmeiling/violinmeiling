@@ -118,7 +118,7 @@ function WorkExperience() {
         <button type="button" className="portfolio-button" aria-haspopup="dialog" aria-label="See all work experience" onClick={() => dialogRef.current.showModal()}>see all →</button>
       </div>
       {renderExperience(experiences[0])}
-      <PortfolioDialog dialogRef={dialogRef} title="Work experience" iconClose>
+      <PortfolioDialog dialogRef={dialogRef} title="Work experience" iconClose stickyClose>
         {experiences.map(renderExperience)}
       </PortfolioDialog>
     </section>

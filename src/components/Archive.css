@@ -1,6 +1,6 @@
 body:has(.archive) {
   --archive-bg: #2b1039;
-  --archive-entry-duration: 520ms;
+  --archive-entry-duration: 700ms;
 }
 
 html:has(.archive) {
