@@ -229,8 +229,9 @@ export default function ProjectGalaxy({ projects }) {
         const velocity = `v${axis}`;
         const distance = target[axis] - node[axis];
         if (held !== null) {
-          next[axis] += distance * (1 - Math.exp(-(held === i ? 34 : 19) * dt));
-          next[velocity] = 0;
+          const movement = distance * (1 - Math.exp(-(held === i ? 25 : 15) * dt));
+          next[axis] += movement;
+          next[velocity] = movement / dt;
           continue;
         }
         if (Math.abs(distance) < 0.01 && Math.abs(node[velocity]) < 0.08) {
@@ -247,18 +248,26 @@ export default function ProjectGalaxy({ projects }) {
     });
 
     const geometry = layout.current;
-    separateNodes(nextNodes, geometry, held, labelGap - 4);
+    const spaced = nextNodes.map((node) => ({ ...node }));
+    separateNodes(spaced, geometry, held, labelGap - 4);
+    const collisionBlend = 1 - Math.exp(-18 * dt);
     let moving = false;
     nextNodes.forEach((node, i) => {
       const previous = nodes.current[i];
+      node.x += (spaced[i].x - node.x) * collisionBlend;
+      node.y += (spaced[i].y - node.y) * collisionBlend;
       const dx = node.x - previous.x;
       const dy = node.y - previous.y;
       const pixels = Math.hypot(dx * geometry.width, dy * geometry.height) / 100;
       // Collision resolution can change direction suddenly; limit travel, not the collision target.
-      const limit = (i === held ? 2400 : 680) * dt;
+      const limit = (i === held ? 1150 : 490) * dt;
       if (pixels > limit) {
         node.x = previous.x + dx * limit / pixels;
         node.y = previous.y + dy * limit / pixels;
+      }
+      if (held !== null) {
+        node.vx = (node.x - previous.x) / dt;
+        node.vy = (node.y - previous.y) / dt;
       }
       moving ||= Math.min(pixels, limit) > 0.12 || Math.abs(node.z - previous.z) > 0.015;
     });
@@ -376,7 +385,11 @@ export default function ProjectGalaxy({ projects }) {
         // Carry the last flick into the spring, with less momentum farther from the held star.
         nodes.current = nodes.current.map((node, i) => {
           const weight = (0.25 + 0.75 * influence[pull.index][i]) * scale;
-          return { ...node, vx: vx / pull.width * 100 * weight, vy: vy / pull.height * 100 * weight };
+          return {
+            ...node,
+            vx: (node.vx + vx / pull.width * 100 * weight) / 2,
+            vy: (node.vy + vy / pull.height * 100 * weight) / 2,
+          };
         });
         coastUntil.current = performance.now() + 320;
       }

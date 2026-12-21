@@ -458,22 +458,32 @@ function ActivityDeck() {
           className={`deck-stack${turn ? ` deck-turn-${turn.step > 0 ? 'forward' : 'backward'}` : ''}`}
           onPointerDown={(event) => {
             if (turn || !event.isPrimary || event.button !== 0 || event.target.closest('a')) return;
-            gesture.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
+            if (event.pointerType === 'touch') event.preventDefault();
+            gesture.current = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
             event.currentTarget.setPointerCapture(event.pointerId);
+          }}
+          onPointerMove={(event) => {
+            const start = gesture.current;
+            if (start?.id === event.pointerId && Math.hypot(event.clientX - start.x, event.clientY - start.y) >= 8) {
+              start.moved = true;
+            }
           }}
           onPointerUp={(event) => {
             const start = gesture.current;
             if (start?.id !== event.pointerId) return;
             gesture.current = null;
             const dx = event.clientX - start.x;
-            const swipe = Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(event.clientY - start.y);
+            const dy = event.clientY - start.y;
+            const swipe = Math.abs(dx) >= 24 && Math.abs(dx) > Math.abs(dy);
             if (swipe) {
               if (event.currentTarget.contains(document.activeElement)) {
                 flipButton.current.focus({ preventScroll: true });
               }
               changeCard(dx < 0 ? 1 : -1);
-            } else if (Math.hypot(dx, event.clientY - start.y) < 6) {
-              flipButton.current.focus({ preventScroll: true });
+            } else if (!start.moved && Math.hypot(dx, dy) < 8) {
+              if (flipped && event.currentTarget.contains(document.activeElement)) {
+                flipButton.current.focus({ preventScroll: true });
+              }
               setFlipped((back) => !back);
             }
           }}
@@ -508,34 +518,53 @@ const writingEntries = publications.map((pub) => {
 });
 const totalSteps = writingEntries.reduce((count, { steps }) => count + steps, 0);
 
+function TypedText({ text, count, caret }) {
+  const end = Math.max(0, count);
+  return (
+    <>
+      <span className="typewriter-full">{text}</span>
+      <span className="typewriter-animated" aria-hidden="true">
+        {text.slice(0, end)}
+        {caret && <span className="typewriter-caret" />}
+        <span className="typewriter-remainder">{text.slice(end)}</span>
+      </span>
+    </>
+  );
+}
+
 function Writing() {
   const sectionRef = useRef(null);
   const [typed, setTyped] = useState(0);
 
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let timer;
+    let frame;
+    let started = false;
     const observer = new IntersectionObserver(([entry]) => {
-      window.clearInterval(timer);
-      if (entry.intersectionRatio < 0.3) {
+      if (!entry.isIntersecting) {
+        cancelAnimationFrame(frame);
+        started = false;
         setTyped(0);
         return;
       }
+      if (entry.intersectionRatio < 0.3 || started) return;
+      started = true;
       if (motion.matches) {
         setTyped(totalSteps);
         return;
       }
-      let count = 0;
-      timer = window.setInterval(() => {
-        count += 1;
-        setTyped(motion.matches ? totalSteps : count);
-        if (motion.matches || count === totalSteps) window.clearInterval(timer);
-      }, 10);
-    }, { threshold: 0.3 });
+      const start = performance.now();
+      const advance = (now) => {
+        const progress = motion.matches ? totalSteps : Math.min(totalSteps, Math.floor(Math.max(0, now - start) / 8));
+        setTyped(progress);
+        if (progress < totalSteps) frame = requestAnimationFrame(advance);
+      };
+      frame = requestAnimationFrame(advance);
+    }, { threshold: [0, 0.3] });
     observer.observe(sectionRef.current);
     return () => {
       observer.disconnect();
-      window.clearInterval(timer);
+      cancelAnimationFrame(frame);
     };
   }, []);
 
@@ -553,25 +582,17 @@ function Writing() {
           return (
             <li key={pub.id} className="publication-card">
               <h3 className="typewriter-title">
-                <span className="typewriter-full">{pub.line}</span>
-                <span className="typewriter-animated" aria-hidden="true">
-                  {pub.line.slice(0, Math.max(0, progress))}
-                  {typingTitle && <span className="typewriter-caret" />}
-                </span>
+                <TypedText text={pub.line} count={progress} caret={typingTitle} />
               </h3>
               <p className="typewriter-description">
-                <span className="typewriter-full">{pub.description}</span>
-                <span className="typewriter-animated" aria-hidden="true">
-                  {pub.description.slice(0, Math.max(0, progress - pub.line.length) * descriptionCharsPerStep)}
-                  {typingDescription && <span className="typewriter-caret" />}
-                </span>
+                <TypedText
+                  text={pub.description}
+                  count={(progress - pub.line.length) * descriptionCharsPerStep}
+                  caret={typingDescription}
+                />
               </p>
               <a href={pub.link} target="_blank" rel="noopener noreferrer" className="read-more" aria-label={`Read ${pub.title}`}>
-                <span className="typewriter-full">{readLabel}</span>
-                <span className="typewriter-animated" aria-hidden="true">
-                  {readLabel.slice(0, Math.max(0, progress - pub.linkStart))}
-                  {typingLink && <span className="typewriter-caret" />}
-                </span>
+                <TypedText text={readLabel} count={progress - pub.linkStart} caret={typingLink} />
               </a>
             </li>
           );

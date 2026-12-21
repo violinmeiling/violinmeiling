@@ -51,9 +51,9 @@ function Home() {
       for (const entry of entries) {
         entry.target.classList.toggle('home-in-view', entry.isIntersecting);
       }
-    });
+    }, { rootMargin: '72px 0px' });
     home.querySelectorAll(
-      '.hero-title, .home-overview > .about, .home-panels > section, '
+      '.hero-title, .home-panels > section, '
       + '.portfolio-section:not(.time-machine), .time-machine > :is(h2, p), .time-portal',
     ).forEach((section) => observer.observe(section));
     return () => observer.disconnect();
@@ -209,7 +209,28 @@ function Home() {
           <p className="hero-title">developer and violinist, among other things</p>
         </header>
         <div className="home-overview">
-          <About />
+          <div className="home-panels">
+            <About />
+            <section aria-labelledby="home-awards">
+              <div className="home-panel-heading">
+                <h2 id="home-awards">awards</h2>
+              </div>
+              <ul className="home-credentials home-awards-list">
+                <li>
+                  <h3>Health Technologies Winner - Penn Ignition</h3>
+                  <p>Penn Engineering Council · Nov 2026</p>
+                </li>
+                <li>
+                  <h3>Best Rookie Project - Contrary Gen AI Hackathon</h3>
+                  <p>Contrary Gen AI Hackathon · Feb 2024</p>
+                </li>
+              </ul>
+            </section>
+            <section className="home-languages" aria-labelledby="home-languages">
+              <h2 id="home-languages">languages</h2>
+              <p>english <span aria-hidden="true">·</span> <span lang="zh">中文</span></p>
+            </section>
+          </div>
           <div className="home-panels">
             <Education />
             <WorkExperience />
