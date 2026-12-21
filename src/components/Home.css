@@ -42,6 +42,16 @@
   gap: clamp(2rem, 5vw, 5rem);
 }
 
+@media (width > 700px) {
+  .home-overview:not(:has(.education > .education-card details[open])) {
+    align-items: stretch;
+  }
+
+  .home-overview:not(:has(.education > .education-card details[open])) > .home-panels {
+    align-content: space-between;
+  }
+}
+
 .home-overview .about {
   background: #fffffff0;
   padding: clamp(1.25rem, 3vw, 2rem);
@@ -100,10 +110,12 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 0.5rem 1rem;
+  min-height: 2.5rem;
   margin-bottom: 0.6rem;
 }
 
-.home-panel-heading h2 {
+.home-panels :is(.home-panel-heading, .home-languages) h2 {
+  color: #000;
   margin: 0;
 }
 
@@ -117,10 +129,41 @@
   text-decoration: underline;
 }
 
-.home-panels :is(.education-card, .experience-card):not(dialog *) {
+.home-panels :is(.education-card, .experience-card, .home-credentials):not(dialog *) {
   background: #fffffff5;
   border: 1px solid var(--portfolio-rule);
   padding: 1rem 1.25rem;
+}
+
+.home-credentials,
+.home-credentials h3 {
+  margin: 0;
+}
+
+.home-credentials h3 {
+  font-weight: normal;
+}
+
+.home-awards-list {
+  display: grid;
+  gap: 0.6rem;
+  list-style: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.home-languages {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.home-languages p {
+  border-inline-start: 1px solid var(--portfolio-rule);
+  padding-inline-start: 0.75rem;
+}
+
+.home-credentials p {
+  color: #555;
 }
 
 .home-panels .education-card .read-more-button {
@@ -158,12 +201,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .home :is(.hero-title, .home-overview > .about, .home-panels > section,
+  .home :is(.hero-title, .home-panels > section,
     .portfolio-section:not(.time-machine), .time-machine > :is(h2, p), .time-portal) {
-    opacity: 0;
+    opacity: 0.55;
 
     &.home-in-view {
-      animation: home-fade 660ms ease-out var(--home-fade-delay, 0ms) both;
+      animation: home-fade 250ms ease-out var(--home-fade-delay, 0ms) both;
     }
 
     &:has(:focus-visible):not(.home-in-view) {
@@ -172,14 +215,14 @@
   }
 }
 
-.hero-title { --home-fade-delay: 80ms; }
-.home-overview > .about { --home-fade-delay: 170ms; }
-.home-panels > .education { --home-fade-delay: 260ms; }
-.home-panels > .work-experience { --home-fade-delay: 350ms; }
-.time-portal + .time-portal { --home-fade-delay: 220ms; }
+.hero-title { --home-fade-delay: 35ms; }
+.home-panels > .about { --home-fade-delay: 70ms; }
+.home-panels > .education { --home-fade-delay: 105ms; }
+.home-panels > .work-experience { --home-fade-delay: 140ms; }
+.time-portal + .time-portal { --home-fade-delay: 70ms; }
 
 @keyframes home-fade {
-  from { opacity: 0; }
+  from { opacity: 0.55; }
   to { opacity: 1; }
 }
 
@@ -464,7 +507,12 @@
   isolation: isolate;
   perspective: 900px;
   margin-bottom: 1rem;
-  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.deck-stack,
+.deck-back {
+  touch-action: pan-y pinch-zoom;
 }
 
 .deck-stack::before,
@@ -492,12 +540,12 @@
 
 .deck-turn-forward .deck-outgoing,
 .deck-turn-backward .deck-current {
-  animation: deck-reinsert 240ms ease-in-out both;
+  animation: deck-reinsert 180ms ease-in-out both;
 }
 
 .deck-turn-forward .deck-current,
 .deck-turn-backward .deck-outgoing {
-  animation: deck-rise 240ms ease-in-out both;
+  animation: deck-rise 180ms ease-in-out both;
 }
 
 .deck-turn-backward > .deck-motion {
@@ -520,7 +568,7 @@
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
-  transition: transform 550ms cubic-bezier(0.25, 0.8, 0.35, 1);
+  transition: transform 380ms cubic-bezier(0.25, 0.8, 0.35, 1);
 }
 
 .deck-card.is-flipped {
@@ -621,8 +669,12 @@
   color: transparent;
 }
 
+.typewriter-remainder {
+  visibility: hidden;
+}
+
 .typewriter-caret {
-  display: inline-block;
+  position: absolute;
   height: 0.9em;
   margin-left: 2px;
   border-left: 1px solid var(--portfolio-purple);
@@ -707,7 +759,7 @@
 }
 
 .departing .time-icon {
-  animation: portal-turn 540ms ease-in-out forwards;
+  animation: portal-turn 380ms ease-in-out forwards;
 }
 
 @keyframes portal-turn {

@@ -1,5 +1,23 @@
-.archive {
+body:has(.archive) {
   --archive-bg: #2b1039;
+  --archive-entry-duration: 520ms;
+}
+
+html:has(.archive) {
+  overscroll-behavior-y: none;
+}
+
+body:has(.archive:not(.archive-exit)) {
+  background-color: var(--archive-bg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:has(.archive-enter:not(.archive-exit)) {
+    transition: background-color 0s var(--archive-entry-duration);
+  }
+}
+
+.archive {
   --archive-accent: #d7b4f7;
   --archive-rule: #ffffff36;
   --text-h: white;
@@ -191,11 +209,11 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .archive-reveal-ready :is([data-archive-reveal], .ensemble-card) {
-    opacity: 0;
+    opacity: 0.55;
   }
 
   .archive-reveal-ready .archive-revealed {
-    animation: archive-story-in 480ms ease-out var(--archive-reveal-delay, 0ms) both;
+    animation: archive-story-in 250ms ease-out var(--archive-reveal-delay, 0ms) both;
   }
 }
 
@@ -212,7 +230,7 @@
 }
 
 .archive-enter {
-  animation: archive-enter 850ms cubic-bezier(0.22, 0.7, 0.32, 1) backwards;
+  animation: archive-enter var(--archive-entry-duration) cubic-bezier(0.22, 0.7, 0.32, 1) backwards;
 }
 
 @keyframes archive-enter {
@@ -227,7 +245,7 @@
 }
 
 .archive-exit {
-  animation: archive-exit 650ms cubic-bezier(0.55, 0, 0.75, 0.35) forwards;
+  animation: archive-exit 420ms cubic-bezier(0.55, 0, 0.75, 0.35) forwards;
 }
 
 @keyframes archive-exit {

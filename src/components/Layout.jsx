@@ -25,11 +25,11 @@ export default function Layout() {
         if (!isIntersecting) continue;
         const index = groupCounts.get(target.parentElement) ?? 0;
         groupCounts.set(target.parentElement, index + 1);
-        target.style.setProperty('--archive-reveal-delay', `${Math.min(index, 3) * 100}ms`);
+        target.style.setProperty('--archive-reveal-delay', `${Math.min(index, 2) * 50}ms`);
         target.classList.add('archive-revealed');
         observer.unobserve(target);
       }
-    });
+    }, { rootMargin: '72px 0px' });
 
     main.classList.add('archive-reveal-ready');
     main.querySelectorAll('[data-archive-reveal], .ensemble-card').forEach((item) => observer.observe(item));

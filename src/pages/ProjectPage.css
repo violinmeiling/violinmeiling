@@ -176,7 +176,7 @@
   box-sizing: border-box;
 }
 
-:is(.project-card, .experience-card, .education-card):hover:not(:where(.portfolio-dialog-compact *)) {
+:is(.project-card, .experience-card, .education-card, .home-awards-list):hover:not(:where(.portfolio-dialog-compact *)) {
   transform: translateY(-4px);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
 }
