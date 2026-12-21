@@ -79,8 +79,14 @@
 }
 
 .coursework-toggle {
-  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
   margin-top: 0.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
   color: #60007A;
   cursor: pointer;
   font-weight: 500;
@@ -91,14 +97,42 @@
   opacity: 0.7;
 }
 
+.coursework-toggle::before {
+  content: '';
+  border: 0.3em solid transparent;
+  border-right: 0;
+  border-left: 0.45em solid currentColor;
+}
+
+.coursework-toggle[aria-expanded="true"]::before {
+  transform: rotate(90deg);
+}
+
+.coursework-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  overflow: hidden;
+}
+
+.coursework-toggle[aria-expanded="true"] + .coursework-collapse {
+  grid-template-rows: 1fr;
+}
+
 .coursework-list {
-  margin-top: 0.5rem;
-  padding-left: 1.2rem;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 0 1.2rem;
   list-style: none;
 }
 
-details:not([open]) .coursework-list {
-  display: none;
+@media (prefers-reduced-motion: no-preference) {
+  .coursework-collapse {
+    transition: grid-template-rows 480ms cubic-bezier(0.35, 0, 0.25, 1);
+  }
+}
+
+.coursework-list li:first-child {
+  padding-top: 0.5rem;
 }
 
 .coursework-list li {

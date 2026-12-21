@@ -13,7 +13,9 @@ export default function Layout() {
   const mainRef = useRef(null);
   const [leavingKey, setLeavingKey] = useState(null);
   const archive = pathname === '/highschool' ? 'tonka' : pathname === '/music' ? 'music' : null;
-  const leaving = archive !== null && leavingKey === key;
+  const canAnimateExit = Boolean(archive || projectPage);
+  const leaving = canAnimateExit && leavingKey === key;
+  const exitAnimation = archive ? 'archive-exit' : 'project-exit';
   const entryClass = archive && state?.fromTimeMachine && !leaving ? ' archive-enter' : '';
 
   useEffect(() => {
@@ -52,7 +54,7 @@ export default function Layout() {
     event.preventDefault();
     if (leaving) return;
     saveScroll(pathname);
-    if (!archive || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!canAnimateExit || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       returnHome();
     } else {
       setLeavingKey(key);
@@ -61,11 +63,11 @@ export default function Layout() {
 
   return (
     <>
-      <Navbar onBackHome={handleBackHome} archiveLeaving={leaving} />
+      <Navbar onBackHome={handleBackHome} archiveLeaving={Boolean(archive && leaving)} />
       <div
-        className={`app-shell${archive ? ` archive archive-${archive}` : ''}${entryClass}${leaving ? ' archive-exit' : ''}`}
+        className={`app-shell${archive ? ` archive archive-${archive}` : ''}${entryClass}${leaving ? ` ${exitAnimation}` : ''}`}
         onAnimationEnd={(event) => {
-          if (leaving && event.target === event.currentTarget && event.animationName === 'archive-exit') {
+          if (leaving && event.target === event.currentTarget && event.animationName === exitAnimation) {
             returnHome();
           }
         }}
