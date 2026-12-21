@@ -5,108 +5,44 @@
   z-index: 9999;
 }
 
-/* Main floating button */
-.nav-fab {
-  display: flex;
+.back-to-top {
+  display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-
-  font-size: 1.15rem;
-
-  font-family: Dosis, sans-serif;
-  background: white;
-  border: 1px solid rgba(0,0,0,0.1);
-
-  padding: 0.75rem 1.1rem;   /* ⬆️ bigger button */
-  border-radius: 999px;
-
+  min-height: 36px;
+  padding: 0 0.55rem;
+  background: #fffffff2;
   color: #60007a;
-  cursor: pointer;
+  text-underline-offset: 0.2em;
 }
 
-.nav-fab:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+.back-home {
+  gap: 0.35rem;
+  text-decoration: none;
 }
 
-.nav-fab svg {
-  stroke: #60007a;
-  width: 20px;
-  height: 20px;
+.back-home span {
+  text-decoration: underline;
 }
 
-/* Dropdown panel */
-/* Dropdown panel */
-.nav-panel {
-  margin-top: 0.6rem;
-
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-
-  opacity: 0;
-  transform: translateY(-8px);
-  pointer-events: none;
-
-  transition: opacity 0.25s ease, transform 0.25s ease;
-
-  /* 🔥 THIS is what you want */
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(8px);
-
-  padding: 0.8rem;
-  border-radius: 14px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+.archive-back {
+  background: #2b1039f2;
+  color: white;
+  animation: archive-back-reveal 180ms ease-out 2400ms both;
 }
 
-/* open state */
-.nav-panel.open {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-}
-
-/* menu items */
-.nav-panel button {
-  text-align: left;
-
-  padding: 0.65rem 0.9rem;
-  border-radius: 10px;
-
-  border: 1px solid transparent;
-  background: transparent;
-
-  font-family: inherit;
-  font-size: 1.05rem;
-
-  color: #60007a;
-  cursor: pointer;
-
-  transition: transform 0.15s ease;
-}
-
-.nav-panel button:hover {
-  transform: translateX(6px);
-}
-
-.nav-fab.glow {
-  animation: pulseGlow 1.5s ease-in-out infinite;
-  box-shadow: 0 0 10px rgba(96, 0, 122, 0.4);
-}
-
-@keyframes pulseGlow {
-  0% {
-    transform: scale(1);
-    box-shadow: 0 0 0 rgba(96, 0, 122, 0.0);
+@keyframes archive-back-reveal {
+  from {
+    visibility: hidden;
+    opacity: 0;
   }
-  50% {
-    transform: scale(1.1);
-    box-shadow: 0 0 18px rgba(96, 0, 122, 0.55);
+  to {
+    visibility: visible;
+    opacity: 1;
   }
-  100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 rgba(96, 0, 122, 0.0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .archive-back {
+    animation-duration: 0s;
   }
 }

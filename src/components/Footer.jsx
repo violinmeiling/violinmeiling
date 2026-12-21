@@ -25,24 +25,33 @@ export default function Footer() {
           </p>
 
           <p className="footer-text">
-            Made with <span role="img" aria-label="coffee">☕</span> using Vite, React, and a bit of vanilla CSS
+            made with <span role="img" aria-label="coffee">☕</span> using vite, react, and a bit of vanilla CSS
           </p>
 
           <div className="footer-links">
-            <a href="/">Top</a>
+            <button
+              type="button"
+              className="footer-top"
+              onClick={() => window.scrollTo({
+                top: 0,
+                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+              })}
+            >
+              top
+            </button>
             <a
               href="https://github.com/violinmeiling"
               target="_blank"
               rel="noreferrer"
             >
-              Github
+              github
             </a>
             <a
               href="https://linkedin.com/in/meilingmathur"
               target="_blank"
               rel="noreferrer"
             >
-              Linkedin
+              linkedin
             </a>
 
             <a

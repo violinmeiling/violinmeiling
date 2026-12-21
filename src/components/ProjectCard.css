@@ -32,7 +32,7 @@
   outline: none; /* remove browser outline */
 }
 
-.project-card:hover {
+.project-card:hover:not(:where(.portfolio-dialog-compact *)) {
   opacity: 0.85;
 }
 
@@ -75,6 +75,11 @@
   color: #555;
   padding: 0;
   font-size: 0.9rem;
+}
+
+.project-card .tags .tag + .tag::before {
+  content: '\00b7' / '';
+  margin-inline-end: 0.5rem;
 }
 
 .excerpt {

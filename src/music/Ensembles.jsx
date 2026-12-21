@@ -106,7 +106,7 @@ function Ensembles() {
   return (
     <section className="ensembles" id="ensembles">
       <div className="section-content">
-        <h2>Ensembles</h2>
+        <h2>ensembles</h2>
 
         <div className="ensembles-list">
           {ensembles.map((ensemble) => (

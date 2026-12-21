@@ -1,113 +1,32 @@
-import { useEffect, useState, useRef } from "react";
-import { useLocation } from "react-router-dom";
-import { getScroll } from "../components/scrollMemory";
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import SiteBackground from '../components/SiteBackground';
+import { getScroll } from '../components/scrollMemory';
+import HighSchoolOrganizations from './HighSchoolOrganizations';
+import { HighSchoolAwards, HighSchoolCourses } from './HighSchoolAwardsCourses';
 
-import HighSchoolBio from "./HighSchoolBio";
-import HighSchoolOrganizations from "./HighSchoolOrganizations";
-import HighSchoolAwardsCourses from "./HighSchoolAwardsCourses";
+export default function HighSchool() {
+  const { state } = useLocation();
+  const restoreScroll = state?.restoreScroll;
 
-function HighSchool() {
-  const [showHeader, setShowHeader] = useState(false);
-
-  const bioRef = useRef(null);
-  const organizationsRef = useRef(null);
-  const awardsCoursesRef = useRef(null);
-
-  const [bioVisible, setBioVisible] = useState(false);
-  const [organizationsVisible, setOrganizationsVisible] = useState(false);
-  const [awardsCoursesVisible, setAwardsCoursesVisible] = useState(false);
-
-  const location = useLocation();
-
-  /* scroll restore */
   useEffect(() => {
-    const shouldRestore = location.state?.restoreScroll;
-
-    if (!shouldRestore) {
-      window.scrollTo(0, 0);
-      return;
-    }
-
-    const y = getScroll("/highschool");
-
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        window.scrollTo(0, y);
-      });
-    });
-  }, [location.pathname]);
-
-  /* page entrance */
-  useEffect(() => {
-    setShowHeader(true);
-  }, []);
-
-  /* scroll reveal */
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-
-          const target = entry.target;
-
-          if (target === bioRef.current) {
-            setBioVisible(true);
-            observer.unobserve(target);
-          }
-
-          if (target === organizationsRef.current) {
-            setOrganizationsVisible(true);
-            observer.unobserve(target);
-          }
-
-          if (target === awardsCoursesRef.current) {
-            setAwardsCoursesVisible(true);
-            observer.unobserve(target);
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
-
-    const refs = [
-      bioRef.current,
-      organizationsRef.current,
-      awardsCoursesRef.current,
-    ];
-
-    refs.forEach((ref) => ref && observer.observe(ref));
-
-    return () => observer.disconnect();
-  }, []);
+    if (!restoreScroll) return;
+    const frame = requestAnimationFrame(() => window.scrollTo(0, getScroll('/highschool')));
+    return () => cancelAnimationFrame(frame);
+  }, [restoreScroll]);
 
   return (
-    <>
-      {/* BIO */}
-      <div
-        ref={bioRef}
-        className={`reveal ${bioVisible ? "visible" : ""}`}
-      >
-        <HighSchoolBio />
-      </div>
-
-      {/* ORGANIZATIONS */}
-      <div
-        ref={organizationsRef}
-        className={`reveal ${organizationsVisible ? "visible" : ""}`}
-      >
+    <div className="archive-paper">
+      <SiteBackground />
+      <header className="archive-masthead">
+        <h1>Minnetonka High School</h1>
+        <p>2019 - 2023 · GPA: 4.65 | summa cum laude</p>
+      </header>
+      <div className="archive-columns">
         <HighSchoolOrganizations />
+        <HighSchoolAwards />
       </div>
-
-      {/* AWARDS + COURSES */}
-      <div
-        ref={awardsCoursesRef}
-        className={`reveal ${awardsCoursesVisible ? "visible" : ""}`}
-      >
-        <HighSchoolAwardsCourses />
-      </div>
-    </>
+      <HighSchoolCourses />
+    </div>
   );
 }
-
-export default HighSchool;

@@ -1,6 +1,9 @@
 import './WorkExperience.css';
+import { useRef } from 'react';
+import PortfolioDialog from './PortfolioDialog';
 
 function WorkExperience() {
+  const dialogRef = useRef(null);
   const experiences = [
     {
       id: 1,
@@ -9,8 +12,8 @@ function WorkExperience() {
       positions: [
         {
           title: 'Applied AI Intern',
-          period: 'June 2026 - Present',
-          duration: 'Current',
+          period: 'June 2026 - August 2026',
+          duration: '3 mos',
           highlights: []
         },
         {
@@ -31,8 +34,8 @@ function WorkExperience() {
           period: 'May 2024 - July 2024',
           duration: '3 mos',
           highlights: [
-            'Developed computer vision model for identifying lettuce leaf diseases in aquaponics systems in collaboration with V-Plus Agritech, a Singapore-based sustainable farming startup',
-            'Proved the effectiveness of generative adversarial networks for image dataset augmentation'
+            'Built binary and multiclass computer vision models to classify 6 lettuce leaf diseases in aquaponics systems, reaching 92.5% accuracy',
+            'Engineered a preprocessing, segmentation, and GAN-based augmentation pipeline that expanded the training set from 46 to 125 images (2.7x) and improved accuracy by 10%; handed off to aquaponics startup team for deployment in their farms'
           ]
         }
       ]
@@ -81,42 +84,43 @@ function WorkExperience() {
     }
   ];
 
+  const renderExperience = (exp) => (
+    <div key={exp.id} className="experience-card">
+      <div className="company-header">
+        <h3 className="company">{exp.company}</h3>
+      </div>
+      <p className="location">{exp.location}</p>
+      <div className="positions-container">
+        {exp.positions.map((position) => (
+          <div key={position.title} className="position">
+            <div className="position-content">
+              <div className="position-header">
+                <h4>{position.title}</h4>
+                <span className="duration">{position.duration}</span>
+              </div>
+              <p className="period">{position.period}</p>
+              {position.highlights.length > 0 && (
+                <ul className="highlights">
+                  {position.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                </ul>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
   return (
     <section className="work-experience" id="work">
-      <div className="section-content">
-        <h2>Work experience</h2>
-        <div className="experiences-list">
-          {experiences.map((exp) => (
-            <div key={exp.id} className="experience-card">
-              <div className="company-header">
-                <h3 className="company">{exp.company}</h3>
-              </div>
-              <p className="location">{exp.location}</p>
-              
-              <div className="positions-container">
-                {exp.positions.map((position, index) => (
-                  <div key={index} className="position">
-                    <div className="position-content">
-                      <div className="position-header">
-                        <h4>{position.title}</h4>
-                        <span className="duration">{position.duration}</span>
-                      </div>
-                      <p className="period">{position.period}</p>
-                      {position.highlights.length > 0 && (
-                        <ul className="highlights">
-                          {position.highlights.map((highlight, hIndex) => (
-                            <li key={hIndex}>{highlight}</li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
+      <div className="home-panel-heading">
+        <h2>experience</h2>
+        <button type="button" className="portfolio-button" aria-haspopup="dialog" aria-label="See all work experience" onClick={() => dialogRef.current.showModal()}>see all →</button>
       </div>
+      {renderExperience(experiences[0])}
+      <PortfolioDialog dialogRef={dialogRef} title="Work experience" iconClose>
+        {experiences.map(renderExperience)}
+      </PortfolioDialog>
     </section>
   );
 }

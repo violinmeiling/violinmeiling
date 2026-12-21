@@ -3,6 +3,11 @@
   min-height: 100vh;
 }
 
+/* Use the body size even where individual pages define their own type scales. */
+.app * {
+  font-size: 1rem !important;
+}
+
 section {
   scroll-margin-top: 80px;
 }

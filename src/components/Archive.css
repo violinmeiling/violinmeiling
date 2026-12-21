@@ -1,0 +1,248 @@
+.archive {
+  --archive-bg: #2b1039;
+  --archive-accent: #d7b4f7;
+  --archive-rule: #ffffff36;
+  --text-h: white;
+  background: var(--archive-bg);
+  color: white;
+  overflow: clip;
+}
+
+.archive main {
+  isolation: isolate;
+}
+
+.archive .site-bg .cat {
+  stroke: var(--archive-accent);
+}
+
+.archive :is(h1, h2, h3, h4, .about-blurb, .description, .role, .organization,
+  .period, .footer-text, .repertoire li, .highlights li) {
+  color: white;
+}
+
+.archive :is(.footer-links a, .footer-top, .footer-secret) {
+  color: var(--archive-accent);
+}
+
+.archive .footer {
+  background: transparent;
+  border-color: var(--archive-rule);
+}
+
+.archive-paper {
+  --paper-gutter: clamp(1.25rem, 3vw, 3rem);
+  max-width: 84rem;
+  margin-inline: auto;
+  padding: clamp(4.5rem, 8vw, 7rem) var(--paper-gutter) 4rem;
+}
+
+.archive-masthead {
+  padding-block: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--archive-rule);
+  text-align: center;
+}
+
+.archive-masthead h1 {
+  margin: 0 0 0.35em;
+  font-size: clamp(2.4rem, 5vw, 4.5rem);
+  line-height: 1.06;
+  letter-spacing: normal;
+}
+
+.archive-masthead p {
+  max-width: 70ch;
+  margin-inline: auto;
+  color: var(--archive-accent);
+}
+
+.archive-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--paper-gutter);
+  padding-top: 1.5rem;
+}
+
+.archive-paper :is(.about, .hs-organizations, .ensembles) {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+}
+
+.archive-paper .section-content {
+  max-width: none;
+  padding: 0;
+}
+
+.archive-paper h2 {
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: normal;
+}
+
+.archive-paper .about-blurb {
+  max-width: 75ch;
+  margin: 0 0 0.85rem;
+}
+
+.archive-sidebar {
+  border-inline-start: 1px solid var(--archive-rule);
+  padding-inline-start: var(--paper-gutter);
+}
+
+.archive-paper :is(.archive-awards, .archive-repertoire, .archive-course-line) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.archive-paper :is(.archive-awards, .archive-repertoire) h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.archive-paper :is(.archive-awards, .archive-repertoire) p,
+.archive-course-line span {
+  color: var(--archive-accent);
+  font-size: 0.95rem;
+}
+
+.archive-paper :is(.archive-awards, .archive-repertoire) > li {
+  padding-block: 0.6rem;
+}
+
+.archive-award-notes {
+  padding-inline-start: 1.25rem;
+  margin-block: 0.3rem 0;
+}
+
+.archive-paper :is(.archive-section, .ensembles) {
+  margin-top: 1.75rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--archive-rule);
+}
+
+.archive-paper :is(.organizations-list, .ensembles-list) {
+  display: block;
+}
+
+.archive-paper .ensembles-list {
+  columns: 2;
+  column-gap: var(--paper-gutter);
+}
+
+.archive-paper :is(.organization-card, .ensemble-card) {
+  break-inside: avoid;
+  padding: 0.85rem 0;
+  border: 0;
+  background: transparent;
+  transition: none;
+}
+
+.archive-paper :is(.organization-card, .ensemble-card):hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.archive-paper :is(.organization-header, .ensemble-header) {
+  align-items: baseline;
+  gap: 0.15rem 0.75rem;
+}
+
+.archive-paper :is(.organization-header, .ensemble-header) .period {
+  margin: 0;
+}
+
+.archive-paper .archive-repertoire {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--paper-gutter);
+}
+
+.archive-course-line li {
+  display: inline;
+}
+
+.archive-course-line li + li::before {
+  content: ' · ';
+  color: var(--archive-accent);
+}
+
+@media (max-width: 48rem) {
+  .archive-columns, .archive-paper .archive-repertoire {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .archive-sidebar {
+    padding: 1.2rem 0 0;
+    border-inline-start: 0;
+    border-top: 1px solid var(--archive-rule);
+  }
+
+  .archive-paper .ensembles-list {
+    columns: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .archive-reveal-ready :is([data-archive-reveal], .ensemble-card) {
+    opacity: 0;
+  }
+
+  .archive-reveal-ready .archive-revealed {
+    animation: archive-story-in 480ms ease-out var(--archive-reveal-delay, 0ms) both;
+  }
+}
+
+@keyframes archive-story-in {
+  to { opacity: 1; }
+}
+
+.archive-tonka {
+  --archive-entry-x: -100%;
+}
+
+.archive-music {
+  --archive-entry-x: 100%;
+}
+
+.archive-enter {
+  animation: archive-enter 850ms cubic-bezier(0.22, 0.7, 0.32, 1) backwards;
+}
+
+@keyframes archive-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--archive-entry-x), 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.archive-exit {
+  animation: archive-exit 650ms cubic-bezier(0.55, 0, 0.75, 0.35) forwards;
+}
+
+@keyframes archive-exit {
+  to {
+    opacity: 0;
+    transform: translate3d(var(--archive-entry-x), 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .archive-enter, .archive .site-bg :is(.star, .cat) {
+    animation: none;
+  }
+
+  .archive-exit {
+    animation-duration: 1ms;
+  }
+}

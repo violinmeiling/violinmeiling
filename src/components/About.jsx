@@ -1,11 +1,12 @@
 import './About.css';
+import { Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 function About() {
   return (
     <section className="about" id="about">
       <div className="section-content">
-        <h2>About me</h2>
+        <h2>about me <Star size={14} fill="currentColor" aria-hidden="true" /></h2>
         <p className="about-blurb">
           Hi, I’m Meiling, a software developer studying Computer Science 
           at the University of Pennsylvania. I enjoy tackling problems of all kinds, 
@@ -26,17 +27,15 @@ function About() {
             href="https://github.com/violinmeiling" 
             target="_blank" 
             rel="noopener noreferrer"
-            className="social-link"
           >
-            Github
+            github
           </a>
           <a 
             href="https://linkedin.com/in/meilingmathur" 
             target="_blank" 
             rel="noopener noreferrer"
-            className="social-link"
           >
-            Linkedin
+            linkedin
           </a>
         </div>
       </div>
