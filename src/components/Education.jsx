@@ -28,7 +28,12 @@ function Coursework({ children }) {
 function Education() {
   const dialogRef = useRef(null);
   const pennCard = (inDialog = false) => (
-    <div className="education-card">
+    <div
+      className={`education-card${inDialog ? '' : ' home-card-action'}`}
+      onClick={inDialog ? undefined : (event) => {
+        if (!event.target.closest('a, button')) dialogRef.current.showModal();
+      }}
+    >
       <h3>Computer and Information Science (BSE)</h3>
       <h4>University of Pennsylvania, School of Engineering and Applied Science</h4>
       <p className="graduation">Graduating May 2027 one way or another</p>

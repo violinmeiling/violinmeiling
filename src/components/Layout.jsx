@@ -22,19 +22,14 @@ export default function Layout() {
     if (!archive) return;
     const main = mainRef.current;
     const observer = new IntersectionObserver((entries) => {
-      const groupCounts = new Map();
       for (const { isIntersecting, target } of entries) {
-        if (!isIntersecting) continue;
-        const index = groupCounts.get(target.parentElement) ?? 0;
-        groupCounts.set(target.parentElement, index + 1);
-        target.style.setProperty('--archive-reveal-delay', `${Math.min(index, 2) * 50}ms`);
-        target.classList.add('archive-revealed');
-        observer.unobserve(target);
+        target.classList.toggle('archive-revealed', isIntersecting);
       }
-    }, { rootMargin: '72px 0px' });
+    }, { rootMargin: '-64px 0px' });
 
     main.classList.add('archive-reveal-ready');
-    main.querySelectorAll('[data-archive-reveal], .ensemble-card').forEach((item) => observer.observe(item));
+    main.querySelectorAll('.archive-masthead, .archive-paper h2, [data-archive-reveal], .ensemble-card')
+      .forEach((item) => observer.observe(item));
     return () => {
       observer.disconnect();
       main.classList.remove('archive-reveal-ready');
@@ -75,7 +70,7 @@ export default function Layout() {
         <main ref={mainRef}>
           <Outlet />
         </main>
-        {!projectPage && <Footer />}
+        {!projectPage && !archive && <Footer />}
       </div>
     </>
   );

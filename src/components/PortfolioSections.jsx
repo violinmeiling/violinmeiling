@@ -1,5 +1,6 @@
-import { useState, useEffect, useRef } from 'react';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { Fragment, useState, useEffect, useRef } from 'react';
+import { ArrowRight, Sparkles, Star } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import ProjectGalaxy from './ProjectGalaxy';
 
 const projects = [
@@ -231,7 +232,7 @@ const pennActivities = [
 
   {
     id: 3,
-    title: 'Biomedical Researcher - University of Pennsylvania Perelman School of Medicine',
+    title: 'Advanced Cardiovascular Imaging Lab, University of Pennsylvania Perelman School of Medicine',
     role: 'Biomedical Researcher',
     link: 'https://www.med.upenn.edu/corlab/',
     description: [
@@ -338,7 +339,7 @@ const pennActivities = [
       {
         section: '',
         bullets: [
-          'Constructed swimming pool in the back parking lot of engineering, facilitated drone testing on apartment rooftop, and supplied team members with coffee and sweet treats'
+          'constructed swimming pool in the back parking lot of engineering, facilitated drone testing on apartment rooftop, and supplied team members with coffee and sweet treats'
         ]
       }
     ],
@@ -352,15 +353,33 @@ const publications = [
       publication: 'Features Writer',
       date: '2023 - 2024',
       link: 'https://www.34st.com/staff/meiling_mathur',
-      description: 'The Daily Pennsylvanian\'s Arts and Culture Magazine, serving an audience of over 40,000 readers'
+      description: 'The Daily Pennsylvanian\'s Arts and Culture Magazine, serving an audience of over 40,000 readers.',
+      articles: [
+        {
+          title: 'Who Am I, If Not a Violinist?',
+          link: 'https://www.34st.com/article/2024/04/penn-personal-essay-violin-computer-science-symphony-greater-twin-cities-youth-symphonies'
+        },
+        {
+          title: 'This Article Does Not Exist',
+          link: 'https://www.34st.com/article/2024/02/ai-deepfakes-social-media-generative-adversarial-network-gan-misinformation'
+        },
+        {
+          title: 'Doing It For the Plot',
+          link: 'https://www.34st.com/article/2024/02/fanfiction-writer-art-creation-self-expression-digital-space-fandom-skill-growth-love'
+        },
+        {
+          title: 'Self–Diagnosis in the Age of the Endless Scroll',
+          link: 'https://www.34st.com/article/2023/10/mental-health-awareness-neurodiversity-adhd-autism-anxiety'
+        }
+      ]
     },
     {
       id: 4,
       title: 'White Paper 2025',
       publication: 'White Paper Liaison, Student Committee on Undergraduate Education',
       date: 'February 2025',
-      link: 'http://pennspark.substack.com/',
-      description: 'SCUE\'s educational policy recommendations for Penn\'s administration, compiling five years of research, stakeholder collaboration, and input from Penn\'s student body. As DEI Committee Chair, I included my research on and recommendations to address socioeconomic disparities across campus. Definitely a privelige to have been on this project'
+      link: 'https://static1.squarespace.com/static/5985fe7059cc6828fa20a946/t/67aa64b073cb2e659de6e87b/1739220145767/WhitePaperWeb.pdf',
+      description: 'SCUE\'s educational policy recommendations for Penn\'s administration, compiling five years of research, stakeholder collaboration, and input from Penn\'s student body. As DEI Committee Chair, I included my research on and recommendations to address socioeconomic disparities across campus. My work here informed the initiatives I helped draft for Penn\'s administration and the Board of Trustees as part of the University President\'s 2025 Penn Forward project that have now been implemented. Definitely a privilege to have been on this project.'
     },
     {
       id: 3,
@@ -368,7 +387,7 @@ const publications = [
       publication: 'President',
       date: '2024 - 2026',
       link: 'http://pennspark.substack.com/',
-      description: 'Penn Spark\'s alumni and student newsletter of over 700 readers. It was sitting dormant for a few years, so I decided it was high time to revive it'
+      description: 'Penn Spark\'s alumni and student newsletter of over 700 readers. It was sitting dormant for a few years, so I decided it was high time to revive it.'
     },
     {
       id: 2,
@@ -376,7 +395,13 @@ const publications = [
       publication: 'Deputy Editor, Arts and Entertainment',
       date: '2021 - 2023',
       link: 'https://www.minnetonkabreezes.com/staff_name/meiling-mathur/',
-      description: 'Minnetonka High School\'s student newspaper'
+      description: 'Minnetonka High School\'s student newspaper.',
+      articles: [
+        {
+          title: 'Don’t Sell Your Soul for College',
+          link: 'https://www.minnetonkabreezes.com/top-stories/2023/05/26/dont-sell-your-soul-for-college-yall/'
+        }
+      ]
     },
   ];
 
@@ -393,7 +418,7 @@ function ActivityCard({ activity, flipped, backId }) {
       <section id={backId} className="deck-face deck-back" inert={!flipped} aria-hidden={!flipped} tabIndex={0} aria-label={`${activity.title} details`}>
         <h3>{activity.title}</h3>
         {activity.link && <a className="details-link" href={activity.link} target="_blank" rel="noopener noreferrer">Website →</a>}
-        {activity.description.map((block) => (
+        {activity.description && activity.description.map((block) => (
           <div className="activity-section" key={block.section}>
             {block.section && <h4>{block.section}</h4>}
             <ul>{block.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
@@ -411,6 +436,30 @@ function ActivityDeck() {
   const activity = pennActivities[index];
   const gesture = useRef(null);
   const flipButton = useRef(null);
+  const stackRef = useRef(null);
+
+  useEffect(() => {
+    const stack = stackRef.current;
+    const onTouchMove = (event) => {
+      const start = gesture.current;
+      if (start?.type !== 'touch') return;
+      if (event.touches.length !== 1) {
+        gesture.current = null;
+        return;
+      }
+      const touch = event.touches[0];
+      if (touch.identifier !== start.id) return;
+      const dx = touch.clientX - start.x;
+      const dy = touch.clientY - start.y;
+      if (Math.hypot(dx, dy) >= 8) start.moved = true;
+      if (!start.axis && (dx || dy)) {
+        start.axis = Math.abs(dx) >= Math.abs(dy) * 0.75 ? 'horizontal' : 'vertical';
+      }
+      if (start.axis === 'horizontal' && event.cancelable) event.preventDefault();
+    };
+    stack.addEventListener('touchmove', onTouchMove, { passive: false });
+    return () => stack.removeEventListener('touchmove', onTouchMove);
+  }, []);
 
   function changeCard(step) {
     if (turn) return;
@@ -419,6 +468,24 @@ function ActivityDeck() {
     }
     setFlipped(false);
     setIndex((current) => (current + step + pennActivities.length) % pennActivities.length);
+  }
+
+  function finishGesture(start, x, y, stack) {
+    const dx = x - start.x;
+    const dy = y - start.y;
+    const swipe = Math.abs(dx) >= 24
+      && (start.type === 'touch' ? start.axis === 'horizontal' : Math.abs(dx) > Math.abs(dy));
+    if (swipe) {
+      if (stack.contains(document.activeElement)) {
+        flipButton.current.focus({ preventScroll: true });
+      }
+      changeCard(dx < 0 ? 1 : -1);
+    } else if (!start.moved && Math.hypot(dx, dy) < 8) {
+      if (flipped && stack.contains(document.activeElement)) {
+        flipButton.current.focus({ preventScroll: true });
+      }
+      setFlipped((back) => !back);
+    }
   }
 
   return (
@@ -456,38 +523,47 @@ function ActivityDeck() {
         />
         <div
           className={`deck-stack${turn ? ` deck-turn-${turn.step > 0 ? 'forward' : 'backward'}` : ''}`}
+          ref={stackRef}
+          onTouchStart={(event) => {
+            if (event.touches.length !== 1) {
+              gesture.current = null;
+              return;
+            }
+            if (turn || event.target.closest('a')) return;
+            const touch = event.touches[0];
+            gesture.current = { type: 'touch', id: touch.identifier, x: touch.clientX, y: touch.clientY, moved: false, axis: null };
+          }}
+          onTouchEnd={(event) => {
+            const start = gesture.current;
+            if (start?.type !== 'touch') return;
+            const touch = Array.from(event.changedTouches).find((item) => item.identifier === start.id);
+            if (!touch) return;
+            gesture.current = null;
+            finishGesture(start, touch.clientX, touch.clientY, event.currentTarget);
+          }}
+          onTouchCancel={() => {
+            if (gesture.current?.type === 'touch') gesture.current = null;
+          }}
           onPointerDown={(event) => {
-            if (turn || !event.isPrimary || event.button !== 0 || event.target.closest('a')) return;
-            if (event.pointerType === 'touch') event.preventDefault();
-            gesture.current = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
+            if (event.pointerType === 'touch' || turn || !event.isPrimary || event.button !== 0 || event.target.closest('a')) return;
+            gesture.current = { type: 'pointer', id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
             event.currentTarget.setPointerCapture(event.pointerId);
           }}
           onPointerMove={(event) => {
             const start = gesture.current;
-            if (start?.id === event.pointerId && Math.hypot(event.clientX - start.x, event.clientY - start.y) >= 8) {
+            if (start?.type === 'pointer' && start.id === event.pointerId && Math.hypot(event.clientX - start.x, event.clientY - start.y) >= 8) {
               start.moved = true;
             }
           }}
           onPointerUp={(event) => {
             const start = gesture.current;
-            if (start?.id !== event.pointerId) return;
+            if (start?.type !== 'pointer' || start.id !== event.pointerId) return;
             gesture.current = null;
-            const dx = event.clientX - start.x;
-            const dy = event.clientY - start.y;
-            const swipe = Math.abs(dx) >= 24 && Math.abs(dx) > Math.abs(dy);
-            if (swipe) {
-              if (event.currentTarget.contains(document.activeElement)) {
-                flipButton.current.focus({ preventScroll: true });
-              }
-              changeCard(dx < 0 ? 1 : -1);
-            } else if (!start.moved && Math.hypot(dx, dy) < 8) {
-              if (flipped && event.currentTarget.contains(document.activeElement)) {
-                flipButton.current.focus({ preventScroll: true });
-              }
-              setFlipped((back) => !back);
-            }
+            finishGesture(start, event.clientX, event.clientY, event.currentTarget);
           }}
-          onLostPointerCapture={() => { gesture.current = null; }}
+          onLostPointerCapture={(event) => {
+            if (gesture.current?.type === 'pointer' && gesture.current.id === event.pointerId) gesture.current = null;
+          }}
         >
           {turn && (
             <div className="deck-motion deck-outgoing" inert aria-hidden="true">
@@ -511,15 +587,35 @@ function ActivityDeck() {
 
 const descriptionCharsPerStep = 2;
 const readLabel = 'read here →';
+const articleSeparator = ' · ';
+const projectsLabel = 'read the stories behind my projects by tapping the stars above';
 const writingEntries = publications.map((pub) => {
   const line = `${pub.title} — ${pub.publication} · ${pub.date}`;
-  const linkStart = line.length + Math.ceil(pub.description.length / descriptionCharsPerStep);
-  return { ...pub, line, linkStart, steps: linkStart + readLabel.length };
+  const articleStart = line.length + Math.ceil(pub.description.length / descriptionCharsPerStep);
+  let linkStart = articleStart;
+  const articles = (pub.articles ?? []).map((article, index) => {
+    const separatorStart = linkStart;
+    if (index > 0) linkStart += articleSeparator.length;
+    const start = linkStart;
+    linkStart += article.title.length;
+    return { ...article, separatorStart, start };
+  });
+  return { ...pub, line, articleStart, articles, linkStart, steps: linkStart + readLabel.length };
 });
-const totalSteps = writingEntries.reduce((count, { steps }) => count + steps, 0);
+const projectsStart = writingEntries.reduce((count, { steps }) => count + steps, 0);
+const totalSteps = projectsStart + projectsLabel.length;
 
-function TypedText({ text, count, caret }) {
+function TypedText({ text, count, caret, inline = false }) {
   const end = Math.max(0, count);
+  if (inline) {
+    return (
+      <span aria-hidden="true">
+        {text.slice(0, end)}
+        {caret && <span className="typewriter-caret" />}
+        <span className="typewriter-remainder">{text.slice(end)}</span>
+      </span>
+    );
+  }
   return (
     <>
       <span className="typewriter-full">{text}</span>
@@ -576,9 +672,8 @@ function Writing() {
           const start = writingEntries.slice(0, index).reduce((count, { steps }) => count + steps, 0);
           const progress = typed - start;
           const typingTitle = progress >= 0 && progress < pub.line.length;
-          const typingDescription = progress >= pub.line.length && progress < pub.linkStart;
-          const typingLink = progress >= pub.linkStart
-            && (progress < pub.steps || index === writingEntries.length - 1);
+          const typingDescription = progress >= pub.line.length && progress < pub.articleStart;
+          const typingLink = progress >= pub.linkStart && progress < pub.steps;
           return (
             <li key={pub.id} className="publication-card">
               <h3 className="typewriter-title">
@@ -591,6 +686,30 @@ function Writing() {
                   caret={typingDescription}
                 />
               </p>
+              {pub.articles.length > 0 && (
+                <p className="publication-articles">
+                  {pub.articles.map((article, articleIndex) => (
+                    <Fragment key={article.link}>
+                      {articleIndex > 0 && (
+                        <TypedText
+                          inline
+                          text={articleSeparator}
+                          count={progress - article.separatorStart}
+                          caret={progress >= article.separatorStart && progress < article.start}
+                        />
+                      )}
+                      <a href={article.link} target="_blank" rel="noopener noreferrer" aria-label={article.title}>
+                        <TypedText
+                          inline
+                          text={article.title}
+                          count={progress - article.start}
+                          caret={progress >= article.start && progress < article.start + article.title.length}
+                        />
+                      </a>
+                    </Fragment>
+                  ))}
+                </p>
+              )}
               <a href={pub.link} target="_blank" rel="noopener noreferrer" className="read-more" aria-label={`Read ${pub.title}`}>
                 <TypedText text={readLabel} count={progress - pub.linkStart} caret={typingLink} />
               </a>
@@ -598,6 +717,18 @@ function Writing() {
           );
         })}
       </ul>
+      <Link to="#projects" className="writing-projects-link" aria-label={projectsLabel}>
+        <TypedText
+          inline
+          text={projectsLabel}
+          count={typed - projectsStart}
+          caret={typed >= projectsStart && typed < totalSteps}
+        />
+        <span className="writing-projects-symbol" aria-hidden="true">
+          {' '}<Star className={`writing-projects-star${typed < totalSteps ? ' pending' : ''}`} size={14} fill="currentColor" />
+          {typed >= totalSteps && <span className="typewriter-caret" />}
+        </span>
+      </Link>
     </section>
   );
 }

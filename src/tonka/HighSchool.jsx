@@ -20,7 +20,7 @@ export default function HighSchool() {
       <SiteBackground />
       <header className="archive-masthead">
         <h1>Minnetonka High School</h1>
-        <p>2019 - 2023 · GPA: 4.65 | summa cum laude</p>
+        <p>2019 - 2023 · GPA: 4.65 | Summa cum laude</p>
       </header>
       <div className="archive-columns">
         <HighSchoolOrganizations />
