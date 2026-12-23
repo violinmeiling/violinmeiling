@@ -141,7 +141,9 @@
 }
 
 .home-credentials h3 {
-  font-weight: 700;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: #000;
 }
 
 .home-awards-list {
@@ -475,6 +477,44 @@
   border-radius: 50%;
   transform: scale(var(--star-scale));
   opacity: var(--star-opacity);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .galaxy-marker svg {
+    animation: galaxy-star-float 7s ease-in-out infinite;
+  }
+
+  .galaxy-node:nth-of-type(4n) .galaxy-marker svg {
+    animation-duration: 6s;
+    animation-delay: -1.3s;
+    --float-x: 4.5px;
+  }
+
+  .galaxy-node:nth-of-type(4n + 1) .galaxy-marker svg {
+    animation-duration: 8.5s;
+    animation-delay: -3.8s;
+    animation-direction: reverse;
+    --float-y: 6px;
+  }
+
+  .galaxy-node:nth-of-type(4n + 2) .galaxy-marker svg {
+    animation-duration: 9.5s;
+    animation-delay: -6.2s;
+    --float-x: 2.5px;
+  }
+
+  .galaxy-node:nth-of-type(4n + 3) .galaxy-marker svg {
+    animation-duration: 7s;
+    animation-delay: -2.8s;
+    animation-direction: reverse;
+    --float-y: 10px;
+  }
+}
+
+@keyframes galaxy-star-float {
+  25% { translate: var(--float-x, 3px) calc(var(--float-y, 8px) * -0.5); }
+  50% { translate: 0 calc(var(--float-y, 8px) * -1); }
+  75% { translate: calc(var(--float-x, 3px) * -1) calc(var(--float-y, 8px) * -0.5); }
 }
 
 .activity-deck {
