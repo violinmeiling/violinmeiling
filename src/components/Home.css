@@ -141,14 +141,19 @@
 }
 
 .home-credentials h3 {
-  font-weight: normal;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: #000;
 }
 
 .home-awards-list {
   display: grid;
   gap: 0.6rem;
   list-style: none;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.home-card-action {
+  cursor: pointer;
 }
 
 .home-languages {
@@ -474,6 +479,44 @@
   opacity: var(--star-opacity);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .galaxy-marker svg {
+    animation: galaxy-star-float 7s ease-in-out infinite;
+  }
+
+  .galaxy-node:nth-of-type(4n) .galaxy-marker svg {
+    animation-duration: 6s;
+    animation-delay: -1.3s;
+    --float-x: 4.5px;
+  }
+
+  .galaxy-node:nth-of-type(4n + 1) .galaxy-marker svg {
+    animation-duration: 8.5s;
+    animation-delay: -3.8s;
+    animation-direction: reverse;
+    --float-y: 6px;
+  }
+
+  .galaxy-node:nth-of-type(4n + 2) .galaxy-marker svg {
+    animation-duration: 9.5s;
+    animation-delay: -6.2s;
+    --float-x: 2.5px;
+  }
+
+  .galaxy-node:nth-of-type(4n + 3) .galaxy-marker svg {
+    animation-duration: 7s;
+    animation-delay: -2.8s;
+    animation-direction: reverse;
+    --float-y: 10px;
+  }
+}
+
+@keyframes galaxy-star-float {
+  25% { translate: var(--float-x, 3px) calc(var(--float-y, 8px) * -0.5); }
+  50% { translate: 0 calc(var(--float-y, 8px) * -1); }
+  75% { translate: calc(var(--float-x, 3px) * -1) calc(var(--float-y, 8px) * -0.5); }
+}
+
 .activity-deck {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
@@ -667,9 +710,54 @@
   list-style: none;
 }
 
+.writing-projects-link {
+  display: inline-block;
+  margin-top: 1.25rem;
+  color: var(--portfolio-purple);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.writing-projects-link:hover,
+.writing-projects-link:focus-visible {
+  text-decoration: underline;
+}
+
+.writing-projects-symbol {
+  white-space: nowrap;
+}
+
+.writing-projects-star {
+  vertical-align: -0.15em;
+}
+
+.writing-projects-star.pending {
+  visibility: hidden;
+}
+
+.writing-projects-link:focus .typewriter-remainder,
+.writing-projects-link:focus .writing-projects-star {
+  visibility: visible;
+}
+
+.writing-projects-link:focus .typewriter-caret {
+  display: none;
+}
+
 .publication-card p {
   color: #444;
   margin: 0.25rem 0;
+}
+
+.publication-articles a {
+  color: var(--portfolio-purple);
+  font-style: italic;
+  text-decoration: none;
+}
+
+.publication-articles a:hover,
+.publication-articles a:focus-visible {
+  text-decoration: underline;
 }
 
 .publication-card .read-more {
@@ -703,11 +791,19 @@
 }
 
 .typewriter-caret {
-  position: absolute;
-  height: 0.9em;
-  margin-left: 2px;
-  border-left: 1px solid var(--portfolio-purple);
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 1em;
+  vertical-align: -0.1em;
   animation: typewriter-blink 1s step-end infinite;
+}
+
+.typewriter-caret::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 1px;
+  border-left: 1px solid currentColor;
 }
 
 @keyframes typewriter-blink {
@@ -722,6 +818,14 @@
   visibility: hidden;
 }
 
+.publication-card:focus-within .publication-articles .typewriter-remainder {
+  visibility: visible;
+}
+
+.publication-card:focus-within .publication-articles .typewriter-caret {
+  display: none;
+}
+
 .portfolio-sr {
   position: absolute;
   width: 1px;
@@ -731,8 +835,6 @@
 }
 
 .time-machine {
-  min-height: 100svh;
-  align-content: center;
   text-align: center;
 }
 
@@ -850,6 +952,23 @@
   }
 
   .typewriter-animated {
+    display: none;
+  }
+
+  .publication-articles .typewriter-remainder {
+    visibility: visible;
+  }
+
+  .publication-articles .typewriter-caret {
+    display: none;
+  }
+
+  .writing-projects-link .typewriter-remainder,
+  .writing-projects-star.pending {
+    visibility: visible;
+  }
+
+  .writing-projects-link .typewriter-caret {
     display: none;
   }
 }

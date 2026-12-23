@@ -80,8 +80,8 @@ export function HighSchoolCourses() {
   return (
     <section className="archive-section archive-coursework" aria-labelledby="coursework-title">
       <h2 id="coursework-title">coursework</h2>
-      <ul className="archive-course-line" role="list" data-archive-reveal>
-        {courses.map((course) => <li key={course}>{course}</li>)}
+      <ul className="archive-course-line" role="list">
+        {courses.map((course) => <li key={course} data-archive-reveal>{course}</li>)}
       </ul>
     </section>
   );

@@ -84,8 +84,12 @@ function WorkExperience() {
     }
   ];
 
-  const renderExperience = (exp) => (
-    <div key={exp.id} className="experience-card">
+  const renderExperience = (exp, inDialog = false) => (
+    <div
+      key={exp.id}
+      className={`experience-card${inDialog ? '' : ' home-card-action'}`}
+      onClick={inDialog ? undefined : () => dialogRef.current.showModal()}
+    >
       <div className="company-header">
         <h3 className="company">{exp.company}</h3>
       </div>
@@ -119,7 +123,7 @@ function WorkExperience() {
       </div>
       {renderExperience(experiences[0])}
       <PortfolioDialog dialogRef={dialogRef} title="Work experience" iconClose stickyClose>
-        {experiences.map(renderExperience)}
+        {experiences.map((experience) => renderExperience(experience, true))}
       </PortfolioDialog>
     </section>
   );

@@ -35,17 +35,8 @@ body:has(.archive:not(.archive-exit)) {
 }
 
 .archive :is(h1, h2, h3, h4, .about-blurb, .description, .role, .organization,
-  .period, .footer-text, .repertoire li, .highlights li) {
+  .period, .repertoire li, .highlights li) {
   color: white;
-}
-
-.archive :is(.footer-links a, .footer-top, .footer-secret) {
-  color: var(--archive-accent);
-}
-
-.archive .footer {
-  background: transparent;
-  border-color: var(--archive-rule);
 }
 
 .archive-paper {
@@ -208,17 +199,14 @@ body:has(.archive:not(.archive-exit)) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .archive-reveal-ready :is([data-archive-reveal], .ensemble-card) {
-    opacity: 0.55;
+  .archive-reveal-ready :is(.archive-masthead, .archive-paper h2, [data-archive-reveal], .ensemble-card) {
+    opacity: 0.45;
+    transition: opacity 900ms ease;
   }
 
-  .archive-reveal-ready .archive-revealed {
-    animation: archive-story-in 250ms ease-out var(--archive-reveal-delay, 0ms) both;
+  .archive-reveal-ready :is(.archive-masthead, .archive-paper h2, [data-archive-reveal], .ensemble-card):is(.archive-revealed, :focus-within) {
+    opacity: 1;
   }
-}
-
-@keyframes archive-story-in {
-  to { opacity: 1; }
 }
 
 .archive-tonka {
